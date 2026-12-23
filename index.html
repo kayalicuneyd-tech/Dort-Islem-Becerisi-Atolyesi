@@ -320,7 +320,7 @@
   <!-- ==================== 1. KARŞILAMA VE TANITIM EKRANI (AÇILIŞTA AKTİF) ==================== -->
   <div id="splashModal" class="no-print fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-[#FAF6EE] border-2 border-amber-500/50 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden animate-fade-in">
-      
+
       <!-- Üst Koyu Kurumsal Başlık Bandı -->
       <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-6 sm:p-7 text-white flex flex-col sm:flex-row items-center gap-5 border-b-4 border-amber-500">
         <!-- Uygulama İkonu -->
@@ -374,7 +374,7 @@
             <span class="text-xl bg-emerald-100 w-9 h-9 rounded-xl flex items-center justify-center shrink-0">🔲</span>
             <div>
               <div class="font-extrabold text-slate-900">Özel Eğitim Görsel İskeleleri</div>
-              <div class="text-slate-600 text-[11px] mt-0.5">Renkli Y-O-B kutuları, elde yuvaları, aşağı uzayan bölme kafesi ve TouchMath noktaları.</div>
+              <div class="text-slate-600 text-[11px] mt-0.5">Kutusuz veya renkli Y-O-B formatları, elde yuvaları, bölme kafesi ve akıllı ritmik sayma şeridi.</div>
             </div>
           </div>
 
@@ -553,7 +553,10 @@
           </div>
 
           <div id="mulTablesPillBox" class="hidden p-2.5 bg-amber-50/70 rounded-xl border border-amber-200 space-y-1.5">
-            <div class="font-bold text-amber-900 text-[11px]">Sorulacak Çarpanlar:</div>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-amber-900 text-[11px]">Sorulacak Çarpanlar:</span>
+              <span class="text-[10px] font-semibold text-amber-700">Tek sayı = Üstte Ritmik Sayma</span>
+            </div>
             <div id="mulTablesPills" class="flex flex-wrap gap-1"></div>
           </div>
 
@@ -565,9 +568,9 @@
           <div class="font-extrabold uppercase tracking-wider text-slate-400 text-[10px]">3. Özel Eğitim ve Görsel Destekler</div>
 
           <div class="space-y-1.5">
-            <button onclick="cycleGridStyle()" id="scaf-grid" class="w-full px-3 py-2 rounded-xl border-2 border-amber-500 bg-amber-50/60 flex items-center justify-between font-bold text-amber-950 transition">
+            <button onclick="cycleGridStyle()" id="scaf-grid" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between font-semibold text-slate-700 transition">
               <span>🔲 Basamak Kutusu Kılavuzu</span>
-              <span id="lbl-grid" class="text-[10px] bg-amber-200 px-2 py-0.5 rounded-md font-extrabold">Renkli Y-O-B</span>
+              <span id="lbl-grid" class="text-[10px] bg-slate-200 px-2 py-0.5 rounded-md">Tamamen Kutusuz</span>
             </button>
 
             <button onclick="toggleScaffold('carryPockets')" id="scaf-carry" class="w-full px-3 py-2 rounded-xl border-2 border-amber-500 bg-amber-50/60 flex items-center justify-between font-bold text-amber-950 transition">
@@ -586,7 +589,7 @@
             </button>
 
             <button onclick="cycleTopStrip()" id="scaf-strip" class="w-full px-3 py-2 rounded-xl border-2 border-amber-500 bg-amber-50/60 flex items-center justify-between font-bold text-amber-950 transition">
-              <span>📏 Sayfa Üstü Sayı Doğrusu</span>
+              <span>📏 Sayfa Üstü Sayı Doğrusu / Ritmik</span>
               <span id="lbl-strip" class="text-[10px] bg-amber-200 px-2 py-0.5 rounded-md font-extrabold">0-20 Doğru</span>
             </button>
 
@@ -663,7 +666,7 @@
           <div id="a4Page1" class="a4-sheet theme-papyrus font-lexend border border-slate-400">
             <canvas id="canvasP1" class="draw-canvas"></canvas>
 
-            <!-- Üst: Antre + Sayı Doğrusu -->
+            <!-- Üst: Antre + Sayı Doğrusu / Ritmik Sayma -->
             <div id="p1HeaderBlock" class="shrink-0">
               <div class="border-b-2 border-slate-800 pb-2 mb-2">
                 <div class="flex justify-between items-start gap-4">
@@ -713,7 +716,7 @@
           <div id="a4Page2" class="a4-sheet theme-papyrus font-lexend border border-slate-400">
             <canvas id="canvasP2" class="draw-canvas"></canvas>
 
-            <!-- Üst: 2. Sayfa Kompakt Devam Başlığı + Sayı Doğrusu -->
+            <!-- Üst: 2. Sayfa Kompakt Devam Başlığı + Sayı Doğrusu / Ritmik Sayma -->
             <div id="p2HeaderBlock" class="shrink-0">
               <div class="border-b-2 border-slate-800 pb-2 mb-2 flex justify-between items-center">
                 <div>
@@ -850,6 +853,15 @@
       20: { cols: 4, rows: 5, pad: 5,  gap: 6  }
     };
 
+    // Türkçe Ritmik Sayma Ekleri (1'er, 2'şer, 3'er, 6'şar...)
+    function getRhythmicSuffix(n) {
+      const map = {
+        1: "1'er", 2: "2'şer", 3: "3'er", 4: "4'er", 5: "5'er",
+        6: "6'şar", 7: "7'şer", 8: "8'er", 9: "9'ar", 10: "10'ar"
+      };
+      return map[n] || `${n}'er`;
+    }
+
     const state = {
       currentOp: 'add',
       selectedSubId: 'add_2d2d_nocarry',
@@ -860,7 +872,7 @@
       boxSize: 42,
       cardPad: 10,
       gridGap: 12,
-      gridStyle: 'colored',
+      gridStyle: 'none', // Varsayılan: Tamamen Kutusuz ('none' | 'colored' | 'plain' | 'dashed')
       carryPockets: true,
       touchMath: false,
       modelFirst: true,
@@ -876,6 +888,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       initMulTablePills();
+      syncScaffoldButtons();
       selectLevelCard(state.selectedSubId, false);
       updateTopStrip();
       refreshSavedProfilesDropdown();
@@ -1074,6 +1087,8 @@
 
       state.selectedSubId = OPERATION_LEVELS[op][0].id;
       updateBepGoalText(OPERATION_LEVELS[op][0].bep);
+      updateTopStrip();
+      syncScaffoldButtons();
       renderLevelCards();
       generateWorksheet();
     }
@@ -1110,7 +1125,10 @@
     function selectLevelCard(id, regen = true, opKey = null) {
       if (opKey && opKey !== state.currentOp) {
         state.currentOp = opKey;
+        document.getElementById('mulTablesPillBox').classList.toggle('hidden', opKey !== 'mul');
         if (opKey === 'div') state.layoutDirection = 'classic_div';
+        updateTopStrip();
+        syncScaffoldButtons();
       }
       state.selectedSubId = id;
       const found = (OPERATION_LEVELS[state.currentOp] || []).find(x => x.id === id);
@@ -1134,11 +1152,13 @@
         state.activeMulTables.push(n);
       }
       initMulTablePills();
+      updateTopStrip();
+      syncScaffoldButtons();
       generateWorksheet();
     }
 
     function cycleGridStyle() {
-      const order = ['colored', 'plain', 'none'];
+      const order = ['none', 'colored', 'plain', 'dashed'];
       state.gridStyle = order[(order.indexOf(state.gridStyle) + 1) % order.length];
       syncScaffoldButtons();
       renderWorksheet();
@@ -1147,8 +1167,8 @@
     function cycleTopStrip() {
       const order = ['nl20', 'nl10', 'none'];
       state.topStripMode = order[(order.indexOf(state.topStripMode) + 1) % order.length];
-      syncScaffoldButtons();
       updateTopStrip();
+      syncScaffoldButtons();
       computeAndApplyOptimalScale();
       renderWorksheet();
     }
@@ -1161,13 +1181,32 @@
     }
 
     function syncScaffoldButtons() {
-      const gMap = { colored: 'Renkli Y-O-B', plain: 'Sade Kutu', none: 'Kapalı' };
-      setSwitchStyle('scaf-grid', 'lbl-grid', state.gridStyle !== 'none', gMap[state.gridStyle]);
+      const gMap = {
+        none: 'Tamamen Kutusuz',
+        colored: 'Renkli Y-O-B',
+        plain: 'Sade Kutu',
+        dashed: 'Kesikli Kutu'
+      };
+      setSwitchStyle('scaf-grid', 'lbl-grid', state.gridStyle !== 'none', gMap[state.gridStyle] || 'Tamamen Kutusuz');
       setSwitchStyle('scaf-carry', 'lbl-carry', state.carryPockets, state.carryPockets ? 'Açık' : 'Kapalı');
       setSwitchStyle('scaf-touch', 'lbl-touch', state.touchMath, state.touchMath ? 'Açık' : 'Kapalı');
       setSwitchStyle('scaf-model', 'lbl-model', state.modelFirst, state.modelFirst ? 'Açık' : 'Kapalı');
-      const sMap = { nl20: '0-20 Doğru', nl10: '0-10 Doğru', none: 'Gizli' };
-      setSwitchStyle('scaf-strip', 'lbl-strip', state.topStripMode !== 'none', sMap[state.topStripMode]);
+
+      let stripLabel = 'Gizli';
+      let stripActive = state.topStripMode !== 'none';
+      if (stripActive) {
+        if (state.currentOp === 'mul') {
+          if (state.activeMulTables.length === 1) {
+            stripLabel = `${getRhythmicSuffix(state.activeMulTables[0])} Ritmik`;
+          } else {
+            stripLabel = 'Çoklu Çarpan (Gizli)';
+            stripActive = false;
+          }
+        } else {
+          stripLabel = state.topStripMode === 'nl10' ? '0-10 Doğru' : '0-20 Doğru';
+        }
+      }
+      setSwitchStyle('scaf-strip', 'lbl-strip', stripActive, stripLabel);
       setSwitchStyle('scaf-ans', 'lbl-ans', state.showAnswersOnScreen, state.showAnswersOnScreen ? 'Açık' : 'Kapalı');
     }
 
@@ -1213,10 +1252,40 @@
     function updateTopStrip() {
       ['topGuideStripP1', 'topGuideStripP2'].forEach(id => {
         const box = document.getElementById(id);
+
         if (state.topStripMode === 'none') {
           box.classList.add('hidden');
           return;
         }
+
+        // Çarpma işleminde: Sadece 1 sayı seçiliyse o sayının ritmik saymasını göster; birden fazla sayı seçiliyse gizle
+        if (state.currentOp === 'mul') {
+          if (state.activeMulTables.length === 1) {
+            const n = state.activeMulTables[0];
+            const suffix = getRhythmicSuffix(n);
+            const steps = [];
+            for (let i = 1; i <= 10; i++) {
+              steps.push(n * i);
+            }
+            box.classList.remove('hidden');
+            box.innerHTML = `
+              <div class="flex items-center gap-2.5">
+                <span class="text-[10px] font-extrabold uppercase text-amber-900 bg-amber-100 px-2 py-0.5 rounded shrink-0">${suffix} Ritmik Sayma</span>
+                <div class="flex-1 flex items-center justify-between px-1">
+                  ${steps.map((val, idx) => `
+                    <span class="text-sm font-extrabold text-slate-800">${val}</span>
+                    ${idx < steps.length - 1 ? '<span class="text-xs font-bold text-amber-500">–</span>' : ''}
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          } else {
+            box.classList.add('hidden');
+          }
+          return;
+        }
+
+        // Diğer işlemlerde mevcut Sayı Doğrusu (0-20 veya 0-10)
         box.classList.remove('hidden');
         const max = state.topStripMode === 'nl10' ? 10 : 20;
         let ticks = '';
@@ -1382,7 +1451,8 @@
     }
 
     function getCellStyle(colFromRight) {
-      if (state.gridStyle === 'none') return 'border border-dashed border-slate-300 bg-white/60 rounded';
+      if (state.gridStyle === 'none') return 'border-0 bg-transparent';
+      if (state.gridStyle === 'dashed') return 'border border-dashed border-slate-300 bg-white/60 rounded';
       if (state.gridStyle === 'plain') return 'border border-slate-400 bg-white rounded';
       return [
         'border-2 border-emerald-400 bg-emerald-50/50 rounded',
@@ -1467,17 +1537,21 @@
 
     function renderOperationCard(q, isModel) {
       const showAnswer = isModel || state.showAnswersOnScreen;
+      const isBoxless = state.gridStyle === 'none';
 
       if (q.subId === 'mul_repeated') {
         const terms = Array(q.a).fill(q.b).join(' + ');
-        return `<div class="space-y-1.5 text-center"><div class="math-inline-text">${terms} = <span class="text-amber-700">${showAnswer?q.ans:'__'}</span></div><div class="text-xs font-bold text-slate-600">${q.a} tane ${q.b} ➔ <span class="math-inline-text text-slate-900">${q.a} × ${q.b} = ${showAnswer?q.ans:'□'}</span></div></div>`;
+        return `<div class="space-y-1.5 text-center"><div class="math-inline-text">${terms} = <span class="text-amber-700">${showAnswer?q.ans:'__'}</span></div><div class="text-xs font-bold text-slate-600">${q.a} tane ${q.b} ➔ <span class="math-inline-text text-slate-900">${q.a} × ${q.b} = ${showAnswer?q.ans:(isBoxless ? '___' : '□')}</span></div></div>`;
       }
 
       if (q.subId === 'add_visual_10' || q.subId === 'sub_visual_10') {
         const objs = q.op === 'add'
-          ? `<div class="flex items-center justify-center gap-1.5 text-base mb-1.5"><span class="px-1.5 py-0.5 bg-amber-50 rounded border border-amber-200">${'🍎'.repeat(q.a)}</span>+<span class="px-1.5 py-0.5 bg-amber-50 rounded border border-amber-200">${'🍎'.repeat(q.b)}</span></div>`
-          : `<div class="text-base mb-1.5 px-1.5 py-0.5 bg-rose-50/50 rounded border border-rose-200 inline-block">${'🍏'.repeat(q.ans)}${'<span class="opacity-30 line-through">🍏</span>'.repeat(q.b)}</div>`;
-        return `<div class="text-center">${objs}<div class="math-inline-text flex items-center justify-center gap-1.5"><span>${q.a} ${q.symbol} ${q.b} =</span><span contenteditable="true" class="math-cell border-2 border-slate-700 rounded bg-white text-amber-700">${showAnswer?q.ans:''}</span></div></div>`;
+          ? `<div class="flex items-center justify-center gap-1.5 text-base mb-1.5"><span class="px-1.5 py-0.5 ${isBoxless ? '' : 'bg-amber-50 rounded border border-amber-200'}">${'🍎'.repeat(q.a)}</span>+<span class="px-1.5 py-0.5 ${isBoxless ? '' : 'bg-amber-50 rounded border border-amber-200'}">${'🍎'.repeat(q.b)}</span></div>`
+          : `<div class="text-base mb-1.5 px-1.5 py-0.5 ${isBoxless ? '' : 'bg-rose-50/50 rounded border border-rose-200'} inline-block">${'🍏'.repeat(q.ans)}${'<span class="opacity-30 line-through">🍏</span>'.repeat(q.b)}</div>`;
+        const ansBoxCls = isBoxless
+          ? 'math-cell border-b-2 border-slate-800 bg-transparent text-amber-700'
+          : 'math-cell border-2 border-slate-700 rounded bg-white text-amber-700';
+        return `<div class="text-center">${objs}<div class="math-inline-text flex items-center justify-center gap-1.5"><span>${q.a} ${q.symbol} ${q.b} =</span><span contenteditable="true" class="${ansBoxCls}">${showAnswer?q.ans:''}</span></div></div>`;
       }
 
       if (q.op === 'div' && state.layoutDirection === 'classic_div') {
@@ -1490,7 +1564,10 @@
       else if (state.questionForm === 'missing_mixed') hideMode = ['a','b','ans'][q.index % 3];
 
       if (state.layoutDirection === 'horizontal' || hideMode !== 'ans') {
-        const box = (v, hide) => hide ? `<span contenteditable="true" class="math-cell border-2 border-amber-600 bg-amber-50/40 rounded mx-0.5 text-amber-800">${showAnswer?v:''}</span>` : `<span contenteditable="true">${v}</span>`;
+        const blankCls = isBoxless
+          ? 'math-cell border-b-2 border-slate-800 bg-transparent mx-1 text-amber-800'
+          : 'math-cell border-2 border-amber-600 bg-amber-50/40 rounded mx-0.5 text-amber-800';
+        const box = (v, hide) => hide ? `<span contenteditable="true" class="${blankCls}">${showAnswer?v:''}</span>` : `<span contenteditable="true">${v}</span>`;
         return `<div class="math-inline-text flex items-center justify-center flex-wrap gap-1 py-1">${box(q.a, hideMode==='a')}<span class="text-amber-800 font-extrabold px-0.5">${q.symbol}</span>${box(q.b, hideMode==='b')}${q.c!==null?`<span>+ ${q.c}</span>`:''}<span>=</span>${box(q.ans, hideMode==='ans')}</div>`;
       }
 
@@ -1547,6 +1624,9 @@
             ${p2Digits.map((d, i) => {
               const colFromRight = maxLen - 1 - i;
               if (d === 'SHIFT') {
+                if (isBoxless) {
+                  return `<div class="math-cell border-0 bg-transparent"></div>`;
+                }
                 return `<div class="math-cell border-2 border-dashed border-slate-400 bg-slate-200/70 text-slate-500 rounded text-xs" title="Basamak Kaydırma Boşluğu">·</div>`;
               }
               return `<div contenteditable="true" class="math-cell ${getCellStyle(colFromRight)} text-amber-700 font-extrabold">${showAnswer ? d : ''}</div>`;
@@ -1602,15 +1682,18 @@
       const p2Questions = state.questions.slice(state.perPageCount, state.perPageCount * 2);
 
       const isLongDiv = state.currentOp === 'div' && state.layoutDirection === 'classic_div';
+      const isBoxless = state.gridStyle === 'none';
 
       const buildCardHtml = (q) => {
         const idx = q.index;
         const isModel = idx === 0 && state.modelFirst;
         const inner = renderOperationCard(q, isModel);
-        const borderCls = isModel ? 'border-2 border-amber-500 bg-amber-50/40' : 'border border-slate-300 bg-white/90';
+        const borderCls = isBoxless
+          ? 'border-0 bg-transparent shadow-none'
+          : (isModel ? 'border-2 border-amber-500 bg-amber-50/40 shadow-sm' : 'border border-slate-300 bg-white/90 shadow-sm');
 
         return `
-          <div id="qCard-${idx}" class="q-card relative rounded-xl ${borderCls} shadow-sm transition group">
+          <div id="qCard-${idx}" class="q-card relative rounded-xl ${borderCls} transition group">
             ${isModel ? '<span class="absolute top-1.5 left-9 bg-amber-500 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">Örnek Çözüm</span>' : ''}
             <div class="flex justify-between items-center shrink-0 mb-0.5">
               <span class="w-5 h-5 rounded-full bg-slate-800 text-white text-[10px] font-extrabold flex items-center justify-center">${idx + 1}</span>
@@ -1670,6 +1753,9 @@
       Object.assign(state, profiles[name]);
       document.getElementById('studentNameP1').innerText = `Öğrenci Adı: ${name}`;
       document.getElementById('studentNameP2').innerText = `Öğrenci: ${name}`;
+      document.getElementById('mulTablesPillBox').classList.toggle('hidden', state.currentOp !== 'mul');
+      initMulTablePills();
+      updateTopStrip();
       syncScaffoldButtons();
       setQuestionCount(state.perPageCount);
     }
