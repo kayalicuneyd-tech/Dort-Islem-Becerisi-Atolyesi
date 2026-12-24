@@ -34,7 +34,6 @@
           ctx.closePath();
         }
 
-        // 1. Dış Gövde (Koyu Lacivert/Antrasit Modern Çerçeve)
         const bgGrad = ctx.createLinearGradient(0, 0, size, size);
         bgGrad.addColorStop(0, '#1e293b');
         bgGrad.addColorStop(1, '#0f172a');
@@ -42,7 +41,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fill();
 
-        // 2. İç Papirüs/Krem Çalışma Kağıdı Zemini
         roundRect(26 * s, 26 * s, 460 * s, 460 * s, 92 * s);
         ctx.fillStyle = '#FAF6EE';
         ctx.fill();
@@ -50,7 +48,6 @@
         ctx.strokeStyle = '#F59E0B';
         ctx.stroke();
 
-        // 3. Dört İşlem Renkli Basamak Kutuları (2x2 Grid)
         const tiles = [
           { x: 60,  y: 60,  bg: '#FEF3C7', border: '#D97706', text: '#B45309', sym: '+', dy: 38 },
           { x: 272, y: 60,  bg: '#E0F2FE', border: '#0284C7', text: '#0369A1', sym: '−', dy: 36 },
@@ -80,7 +77,6 @@
           ctx.fillText(t.sym, (t.x + 90) * s, (t.y + 92) * s);
         });
 
-        // 4. Orta Yıldız Rozeti
         ctx.save();
         ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
         ctx.shadowBlur = 14 * s;
@@ -320,7 +316,7 @@
   <!-- ==================== 1. KARŞILAMA VE TANITIM EKRANI (AÇILIŞTA AKTİF) ==================== -->
   <div id="splashModal" class="no-print fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-[#FAF6EE] border-2 border-amber-500/50 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden animate-fade-in">
-
+      
       <!-- Üst Koyu Kurumsal Başlık Bandı -->
       <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-6 sm:p-7 text-white flex flex-col sm:flex-row items-center gap-5 border-b-4 border-amber-500">
         <!-- Uygulama İkonu -->
@@ -374,7 +370,7 @@
             <span class="text-xl bg-emerald-100 w-9 h-9 rounded-xl flex items-center justify-center shrink-0">🔲</span>
             <div>
               <div class="font-extrabold text-slate-900">Özel Eğitim Görsel İskeleleri</div>
-              <div class="text-slate-600 text-[11px] mt-0.5">Kutusuz veya renkli Y-O-B formatları, elde yuvaları, bölme kafesi ve akıllı ritmik sayma şeridi.</div>
+              <div class="text-slate-600 text-[11px] mt-0.5">Kutusuz veya renkli Y-O-B formatları, elde yuvaları, sade bölme kafesi ve akıllı ritmik sayma şeridi.</div>
             </div>
           </div>
 
@@ -842,7 +838,6 @@
       ]
     };
 
-    // Soru Sayısına Göre Tam A4 Izgara Yapılandırması (Sütun x Satır)
     const GRID_LAYOUT_MAP = {
       4:  { cols: 2, rows: 2, pad: 12, gap: 14 },
       6:  { cols: 2, rows: 3, pad: 10, gap: 12 },
@@ -853,7 +848,6 @@
       20: { cols: 4, rows: 5, pad: 5,  gap: 6  }
     };
 
-    // Türkçe Ritmik Sayma Ekleri (1'er, 2'şer, 3'er, 6'şar...)
     function getRhythmicSuffix(n) {
       const map = {
         1: "1'er", 2: "2'şer", 3: "3'er", 4: "4'er", 5: "5'er",
@@ -872,7 +866,7 @@
       boxSize: 42,
       cardPad: 10,
       gridGap: 12,
-      gridStyle: 'none', // Varsayılan: Tamamen Kutusuz ('none' | 'colored' | 'plain' | 'dashed')
+      gridStyle: 'none',
       carryPockets: true,
       touchMath: false,
       modelFirst: true,
@@ -1258,7 +1252,6 @@
           return;
         }
 
-        // Çarpma işleminde: Sadece 1 sayı seçiliyse o sayının ritmik saymasını göster; birden fazla sayı seçiliyse gizle
         if (state.currentOp === 'mul') {
           if (state.activeMulTables.length === 1) {
             const n = state.activeMulTables[0];
@@ -1285,7 +1278,6 @@
           return;
         }
 
-        // Diğer işlemlerde mevcut Sayı Doğrusu (0-20 veya 0-10)
         box.classList.remove('hidden');
         const max = state.topStripMode === 'nl10' ? 10 : 20;
         let ticks = '';
@@ -1463,71 +1455,67 @@
     }
 
     function renderClassicDivisionCage(q, showAnswer) {
-      const divInfo = computeLongDivisionSteps(q.a, q.b);
-      const totalCols = divInfo.totalCols;
       const aDigits = String(q.a).split('');
       const bDigits = String(q.b).split('');
       const qDigits = String(q.ans).split('');
 
-      const buildAlignedRow = (strVal, endCol, isStudentFill, hasMinusSign = false, hasBottomBorder = false) => {
-        const len = strVal.length;
-        const startCol = Math.max(0, endCol - len + 1);
-        let cells = '';
-        for (let c = 0; c < totalCols; c++) {
-          const colFromRight = totalCols - 1 - c;
-          if (c >= startCol && c <= endCol) {
-            const ch = strVal[c - startCol];
-            cells += `<div contenteditable="true" class="math-cell ${getCellStyle(colFromRight)} ${isStudentFill ? 'text-amber-700 font-extrabold' : 'text-slate-900'}">${isStudentFill ? (showAnswer ? ch : '') : ch}</div>`;
-          } else {
-            cells += `<div class="math-cell opacity-0 pointer-events-none"></div>`;
-          }
-        }
-        return `
-          <div class="relative flex items-center gap-1 ${hasBottomBorder ? 'border-b-2 border-slate-800 pb-1 mb-1' : 'my-0.5'}">
-            ${hasMinusSign ? `<span class="math-inline-text text-amber-800 font-extrabold w-4 text-center">-</span>` : `<span class="w-4"></span>`}
-            <div class="flex items-center gap-1">${cells}</div>
-          </div>`;
-      };
-
       const dividendHtml = `
-        <div class="flex items-center gap-1 mb-0.5">
-          <span class="w-4"></span>
+        <div class="flex items-center gap-1 mb-1">
           <div class="flex items-center gap-1">
-            ${aDigits.map((d, c) => `<div contenteditable="true" class="math-cell ${getCellStyle(totalCols - 1 - c)} text-slate-900">${d}</div>`).join('')}
+            ${aDigits.map((d, c) => `<div contenteditable="true" class="math-cell ${getCellStyle(aDigits.length - 1 - c)} text-slate-900">${d}</div>`).join('')}
           </div>
         </div>`;
 
-      let stepsHtml = '';
-      divInfo.steps.forEach((st) => {
-        if (st.bringStr !== null) {
-          stepsHtml += buildAlignedRow(st.bringStr, st.endCol, true, false, false);
-        }
-        stepsHtml += buildAlignedRow(st.subStr, st.endCol, true, true, true);
-      });
+      // Öğrenci soruları için tamamen boş, bağımsız çalışma alanı (çıkarma çizgisi ve eksi işareti yok)
+      let workAreaHtml = `<div class="flex-1 min-h-[72px]"></div>`;
 
-      const remStr = String(divInfo.finalRem);
-      const remHtml = `
-        <div class="flex items-center justify-end gap-1 pt-0.5">
-          <span class="text-[10px] font-extrabold uppercase text-amber-800 mr-1">Kalan:</span>
-          ${buildAlignedRow(remStr, totalCols - 1, true, false, false)}
-        </div>`;
+      // Yalnızca Örnek Çözüm veya Cevapları Göster açıkken ara adımları göster
+      if (showAnswer) {
+        const divInfo = computeLongDivisionSteps(q.a, q.b);
+        const totalCols = divInfo.totalCols;
+        const buildAlignedRow = (strVal, endCol, hasMinusSign = false, hasBottomBorder = false) => {
+          const len = strVal.length;
+          const startCol = Math.max(0, endCol - len + 1);
+          let cells = '';
+          for (let c = 0; c < totalCols; c++) {
+            const colFromRight = totalCols - 1 - c;
+            if (c >= startCol && c <= endCol) {
+              const ch = strVal[c - startCol];
+              cells += `<div class="math-cell ${getCellStyle(colFromRight)} text-amber-700 font-extrabold">${ch}</div>`;
+            } else {
+              cells += `<div class="math-cell opacity-0 pointer-events-none"></div>`;
+            }
+          }
+          return `
+            <div class="relative flex items-center gap-1 ${hasBottomBorder ? 'border-b-2 border-slate-800 pb-1 mb-1' : 'my-0.5'}">
+              ${hasMinusSign ? `<span class="math-inline-text text-amber-800 font-extrabold w-4 text-center">-</span>` : `<span class="w-4"></span>`}
+              <div class="flex items-center gap-1">${cells}</div>
+            </div>`;
+        };
+
+        let stepsHtml = '';
+        divInfo.steps.forEach((st) => {
+          if (st.bringStr !== null) {
+            stepsHtml += buildAlignedRow(st.bringStr, st.endCol, false, false);
+          }
+          stepsHtml += buildAlignedRow(st.subStr, st.endCol, true, true);
+        });
+        const remHtml = buildAlignedRow(String(divInfo.finalRem), totalCols - 1, false, false);
+        workAreaHtml = `<div class="flex-1 flex flex-col justify-start -ml-5">${stepsHtml}${remHtml}</div>`;
+      }
 
       return `
         <div class="h-full w-full flex items-stretch justify-center py-0.5">
-          <div class="flex flex-col justify-between pr-2.5">
+          <div class="flex flex-col justify-start pr-3">
             ${dividendHtml}
-            <div class="flex-1 flex flex-col justify-around">
-              ${stepsHtml}
-            </div>
-            ${remHtml}
+            ${workAreaHtml}
           </div>
 
-          <div class="border-l-[3px] border-slate-800 pl-2.5 flex flex-col justify-start">
+          <div class="border-l-[3px] border-slate-800 pl-3 flex flex-col justify-start">
             <div class="border-b-[3px] border-slate-800 pb-1.5 mb-1.5 flex items-center gap-1">
               ${bDigits.map((d, idx) => `<div contenteditable="true" class="math-cell ${getCellStyle(bDigits.length - 1 - idx)} text-slate-900">${d}</div>`).join('')}
             </div>
-            <div class="text-[9px] font-extrabold uppercase text-slate-400 mb-0.5">Bölüm</div>
-            <div class="flex items-center gap-1">
+            <div class="flex items-center gap-1 pt-0.5">
               ${qDigits.map((d, idx) => `<div contenteditable="true" class="math-cell ${getCellStyle(qDigits.length - 1 - idx)} text-amber-700 font-extrabold">${showAnswer ? d : ''}</div>`).join('')}
             </div>
           </div>
